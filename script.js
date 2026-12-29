@@ -2,6 +2,8 @@
 // While it is empty, every contact button opens the form on udoyi.com.
 const WHATSAPP = '';
 
+const T = window.TEXT;
+const nf = n => n.toLocaleString(T.num);
 const $ = id => document.getElementById(id);
 const all = (q, el = document) => [...el.querySelectorAll(q)];
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -10,28 +12,29 @@ let paused = false;
 
 if (WHATSAPP) {
   all('[data-contact]').forEach(a => { a.href = 'https://wa.me/' + WHATSAPP; });
-  all('[data-label]').forEach(s => { s.textContent = 'WhatsApp us'; });
+  all('[data-label]').forEach(s => { s.textContent = T.whatsapp; });
 }
 
 /* ---------- The day: scrolling moves the sun, and each hour's sky spreads out of it ---------- */
-const INK = '#0E0F13';
+const INK = '#101116';
 const SKY = [
-  { sky: '#C6B8FF', far: '#A998F2', mid: '#7F6BE0', sun: '#FF5C22', hood: '#FF5C22' },
-  { sky: '#FFC526', far: '#F5AE12', mid: '#DB8A00', sun: '#FF5C22', hood: '#2A50F0' },
-  { sky: '#2A50F0', far: '#2143D2', mid: '#1833A8', sun: '#FFC526', hood: '#FF5C22' },
-  { sky: '#FF5C22', far: '#EB4710', mid: '#BF3206', sun: '#FFC526', hood: '#2A50F0' },
-  { sky: '#141C56', far: '#0F1645', mid: '#0A0F33', sun: '#FF5C22', hood: '#FFC526' }
+  { sky: '#CFC6FF', far: '#B3A6F5', mid: '#8775E3', sun: '#FF5E26', hood: '#FF5E26' },
+  { sky: '#FFCB45', far: '#F7B52B', mid: '#DE920F', sun: '#FF5E26', hood: '#2F5BFF' },
+  { sky: '#2F5BFF', far: '#264CE0', mid: '#1B39B4', sun: '#FFCB45', hood: '#FF5E26' },
+  { sky: '#FF5E26', far: '#EC4A14', mid: '#C23808', sun: '#FFCB45', hood: '#2F5BFF' },
+  { sky: '#12184A', far: '#0E133B', mid: '#090D2B', sun: '#FF5E26', hood: '#FFCB45' }
 ];
 const cv = $('sky'), cx = cv.getContext('2d');
 const day = document.querySelector('.day'), bar = $('bar');
 const beats = all('.beat'), stops = all('[data-stop]');
+let light = false;
 let W = 0, H = 0, dpr = 1, city = [], t = 0, drift = 0, lastBeat = 0;
 
 // A fixed random sequence, so the city is the same on every visit.
 function seeded(n) { return () => ((n = (n * 16807) % 2147483647) - 1) / 2147483646; }
 
 function build() {
-  dpr = Math.min(2, devicePixelRatio || 1);
+  dpr = light ? 1 : Math.min(2, devicePixelRatio || 1);
   W = cv.clientWidth; H = cv.clientHeight;
   cv.width = W * dpr; cv.height = H * dpr;
   const r = seeded(77), unit = Math.max(W, 700) / 1440;
@@ -62,7 +65,7 @@ function rows(row, color, shift, lit) {
     if (b.top === 2) cx.fillRect(x, y - 9, b.w * .45, 10);
   }
   if (lit > 0) {
-    cx.fillStyle = '#FFC526';
+    cx.fillStyle = '#FFCB45';
     for (const b of row) {
       const x = b.x - shift, y = base - b.h;
       if (x > W || x + b.w < 0) continue;
@@ -92,9 +95,14 @@ function rickshaw(x, y, s, hood, roll, body) {
 }
 
 function sunAt(v) {
-  const a = Math.PI * (.91 - .82 * v / 4), base = H - groundH();
+  // the sun crosses from right to left, so it never rises behind the headline
+  const a = Math.PI * (.1 + .8 * v / 4), base = H - groundH();
   const phone = W <= 820;
-  return { x: W * .5 + W * (phone ? .4 : .43) * Math.cos(a), y: base - (base - (phone ? 122 : 196)) * Math.sin(a), r: Math.max(44, Math.min(W * .075, H * .13)) };
+  const up = Math.sin(a), size = Math.max(46, Math.min(W * .08, H * .135)) * (1.75 - .75 * up);
+  // it stays in the gap beside the text on wide screens, and below the text on phones
+  return phone
+    ? { x: W * (.5 + .36 * Math.cos(a)), y: base - 150 - (base - H * .5 - 150) * up, r: size }
+    : { x: W * (.665 + .175 * Math.cos(a)), y: base - (base - 190) * up, r: size };
 }
 
 function scene(i) {
@@ -104,12 +112,15 @@ function scene(i) {
   const breathe = 1 + .03 * Math.sin(drift * 1.1);
   for (const k of [5.6, 3.6, 2.1]) { cx.beginPath(); cx.arc(s.x, s.y, s.r * k * breathe, 0, 7); cx.fill(); }
   cx.fillStyle = p.sun; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill();
-  if (i < 2) {
+  if (i < 2 && W > 820) {
     cx.strokeStyle = INK; cx.lineWidth = 2.5; cx.lineCap = 'round';
     for (let b = 0; b < 6; b++) {
-      const x = ((b * 57 + W * .55 + drift * 26 + t * 260 + (b % 2) * 20) % (W + 200)) - 60, y = H * .2 + (b % 3) * 24 + b * 5, f = 6 * Math.sin(drift * 6 + b);
+      const from = W * .62, x = from + (b * 57 + (b % 2) * 20 + drift * 26 + t * 260) % (W - from + 40);
+      const y = H * .2 + (b % 3) * 20 + b * 4, f = 6 * Math.sin(drift * 6 + b);
+      cx.globalAlpha = clamp((x - from) / 70);
       cx.beginPath(); cx.moveTo(x - 12, y - f); cx.quadraticCurveTo(x - 5, y - 5, x, y); cx.quadraticCurveTo(x + 5, y - 5, x + 12, y - f); cx.stroke();
     }
+    cx.globalAlpha = 1;
   }
   if (i === 4) { cx.fillStyle = '#fff'; const r = seeded(9); for (let k = 0; k < 46; k++) { const q = r() * 1.3 + .5; cx.fillRect(r() * W, r() * H * .55, q, q); } }
   const lit = i === 4 ? clamp((t - 3.4) / .6, .25) : 0;
@@ -132,16 +143,16 @@ function draw() {
   const g = groundH(), size = W > 820 ? 1.15 : .72;
   cx.fillStyle = INK; cx.fillRect(0, H - g, W, g);
   const x = W * ((W > 820 ? .06 : .13) + (W > 820 ? .8 : .6) * t / 4), k = f > .5 ? i + 1 : i;
-  rickshaw(x, H - g + 1, size, SKY[k].hood, x / (21 * size), k === 4 ? '#C6B8FF' : INK);
+  rickshaw(x, H - g + 1, size, SKY[k].hood, x / (21 * size), k === 4 ? '#CFC6FF' : INK);
 }
 
 function count(beat) {
   all('[data-n]', beat).forEach(b => {
     const n = Number(b.dataset.n), start = performance.now();
-    if (calm.matches) { b.textContent = n.toLocaleString('en-US'); return; }
+    if (calm.matches) { b.textContent = nf(n); return; }
     (function step(now) {
       const k = clamp((now - start) / 900), e = 1 - Math.pow(1 - k, 4);
-      b.textContent = Math.round(n * e).toLocaleString('en-US');
+      b.textContent = nf(Math.round(n * e));
       if (k < 1) requestAnimationFrame(step);
     })(start);
   });
@@ -160,7 +171,10 @@ function read() {
   if (now !== lastBeat) { lastBeat = now; count(beats[now]); }
   stops.forEach((b, i) => i === now ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
   const mins = Math.round((6 + t * 3) * 12) * 5, h = Math.floor(mins / 60);
-  $('clock').textContent = `${h > 12 ? h - 12 : h}:${String(mins % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+  const h12 = h > 12 ? h - 12 : h, m2 = String(mins % 60).padStart(2, '0');
+  $('clock').textContent = T.num === 'bn-BD'
+    ? `${h < 12 ? 'সকাল' : h < 15 ? 'দুপুর' : h < 18 ? 'বিকাল' : 'সন্ধ্যা'} ${nf(h12)}:${[...m2].map(c => nf(+c)).join('')}`
+    : `${h12}:${m2} ${h < 12 ? 'am' : 'pm'}`;
   const past = box.bottom < groundH() + 60;
   bar.classList.toggle('solid', past);
   bar.classList.toggle('light', !past && (now === 2 || now === 4));
@@ -182,7 +196,7 @@ all('.rise').forEach(h => {
 const belief = $('belief');
 belief.replaceChildren(...belief.textContent.split(' ').flatMap(w => {
   const s = document.createElement('span'); s.textContent = w;
-  if (/^(sunrise|late-night|sums,|lost|notebooks)/.test(w)) s.className = 'hot';
+  if (new RegExp(T.hot).test(w)) s.className = 'hot';
   return [s, ' '];
 }));
 const beliefWords = all('span', belief);
@@ -190,6 +204,7 @@ const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecti
 all('.rise, .steps li').forEach(el => seen.observe(el));
 
 /* ---------- Scroll ---------- */
+const bigs = all('.big');
 let lastY = scrollY, dirty = true;
 function onScroll() {
   read();
@@ -200,44 +215,54 @@ function onScroll() {
   beliefWords.forEach((s, i) => s.classList.toggle('on', i < k * beliefWords.length + .01));
   const e = $('contact').getBoundingClientRect(), up = calm.matches ? 1 : clamp((innerHeight - e.top) / innerHeight);
   $('endsun').style.transform = `translateY(${(1 - up) * 70}%)`;
+  bigs.forEach(im => {
+    const q = im.parentElement.getBoundingClientRect(), z = calm.matches ? 1 : clamp((innerHeight - q.top) / (innerHeight * .9));
+    im.style.transform = `translateY(${(1 - z) * 90}px) scale(${.9 + .1 * z})`;
+  });
   dirty = true;
 }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', () => { build(); onScroll(); });
 calm.addEventListener('change', onScroll);
 
-let prev = performance.now();
+// On a slow phone the scene is drawn at a lower resolution instead of stuttering.
+let prev = performance.now(), cost = 0, frames = 0;
 (function loop(now) {
   const dt = Math.min(.05, (now - prev) / 1000); prev = now;
   const live = !paused && !calm.matches;
-  if (day.getBoundingClientRect().bottom > 0 && (live || dirty)) { if (live) drift += dt; draw(); dirty = false; }
+  if (day.getBoundingClientRect().bottom > 0 && (live || dirty)) {
+    if (live) drift += dt;
+    draw(); dirty = false; cost += dt;
+    if (++frames === 50) { if (!light && dpr > 1 && cost / frames > .026) { light = true; build(); dirty = true; } cost = frames = 0; }
+  } else cost = frames = 0;
   requestAnimationFrame(loop);
 })(prev);
 
 $('pause').addEventListener('click', () => {
   paused = !paused;
   document.documentElement.classList.toggle('still', paused);
-  $('pause').textContent = paused ? 'Play motion' : 'Pause motion';
+  $('pause').textContent = paused ? T.play : T.pause;
 });
 
 /* ---------- Dokanbase: orders arrive and move along ---------- */
-const TAGS = ['New', 'Packed', 'With courier', 'Delivered'];
-const NEXT = [['Nagad', 1250], ['bKash', 850], ['Cash', 2100], ['bKash', 1700], ['Nagad', 640], ['bKash', 3200], ['Cash', 990]];
-let list = [[1060, 'bKash', 1850, 0], [1059, 'Nagad', 920, 1], [1058, 'Cash', 2400, 2], [1057, 'bKash', 1150, 3], [1056, 'Cash', 780, 3]];
-let sales = 7100, made = 0;
-const ul = $('orders'), tk = n => '৳' + n.toLocaleString('en-US');
+const TAGS = T.tags;
+const NEXT = [['n', 1250], ['b', 850], ['c', 2100], ['b', 1700], ['n', 640], ['b', 3200], ['c', 990]];
+let list = [[1060, 'b', 1850, 0], [1059, 'n', 920, 1], [1058, 'c', 2400, 2], [1057, 'b', 1150, 3]];
+let sales = 6320, made = 0;
+const ul = $('orders'), tk = n => '৳' + nf(n);
+$('sales').textContent = tk(sales);
 function orderRow(o) {
   const li = document.createElement('li');
   const cell = (tag, txt, c) => { const e = document.createElement(tag); e.textContent = txt; if (c) e.className = c; li.append(e); };
-  cell('b', 'NM-' + o[0]); cell('span', o[1]); cell('span', TAGS[o[3]], 'tag t' + o[3]); cell('b', tk(o[2]));
+  cell('b', 'NM-' + o[0]); cell('span', T.pay[o[1]]); cell('span', TAGS[o[3]], 'tag t' + o[3]); cell('b', tk(o[2]));
   return li;
 }
 ul.replaceChildren(...list.map(orderRow));
 function newOrder() {
   const [pay, sum] = NEXT[made % NEXT.length]; made++;
-  list = [[1060 + made, pay, sum, 0], ...list.map(o => [o[0], o[1], o[2], Math.min(3, o[3] + 1)])].slice(0, 6);
+  list = [[1060 + made, pay, sum, 0], ...list.map(o => [o[0], o[1], o[2], Math.min(3, o[3] + 1)])].slice(0, 5);
   ul.replaceChildren(...list.map(orderRow));
-  ul.childNodes.forEach((li, i) => li.animate([{ transform: 'translateY(-73px)', opacity: i ? 1 : 0 }, { transform: 'none', opacity: 1 }], { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' }));
+  ul.childNodes.forEach((li, i) => li.animate([{ transform: 'translateY(-62px)', opacity: i ? 1 : 0 }, { transform: 'none', opacity: 1 }], { duration: 700, easing: 'cubic-bezier(.16,1,.3,1)' }));
   const from = sales, start = performance.now(); sales += sum;
   (function up(now) { const k = clamp((now - start) / 700); $('sales').textContent = tk(Math.round(from + (sales - from) * k)); if (k < 1) requestAnimationFrame(up); })(start);
 }
@@ -258,23 +283,23 @@ const homes = spots.map(([x, y], i) => {
   const g = svgEl('g', { class: 'home', transform: `translate(${x} ${y})` }, net);
   svgEl('path', { d: 'M-30 -6 L0 -34 L30 -6 V28 H-30 Z' }, g);
   svgEl('rect', { x: -8, y: 0, width: 16, height: 16 }, g);
-  svgEl('text', { y: y < 220 ? -44 : 50 }, g).textContent = 'House ' + (i + 1);
+  svgEl('text', { y: y < 220 ? -44 : 50 }, g).textContent = T.house + ' ' + nf(i + 1);
   return g;
 });
-svgEl('circle', { cx: 320, cy: 220, r: 50, fill: '#FF5C22' }, net);
-svgEl('text', { x: 320, y: 226, 'text-anchor': 'middle', fill: '#0E0F13', 'font-weight': 800, 'font-size': 19 }, net).textContent = 'Router';
+svgEl('circle', { cx: 320, cy: 220, r: 50, fill: '#FF5E26' }, net);
+svgEl('text', { x: 320, y: 226, 'text-anchor': 'middle', fill: '#101116', 'font-weight': 800, 'font-size': 19 }, net).textContent = T.router;
 let house = 5, online = false;
 function line(i, on) { [...lines[i], homes[i]].forEach(e => e.classList.toggle('off', !on)); }
 line(house, false);
 $('pay').addEventListener('click', () => {
   if (!online) {
     line(house, true); online = true;
-    $('net-note').textContent = `House ${house + 1}: paid. The line is back on.`;
-    $('pay').textContent = 'End another plan';
+    $('net-note').textContent = T.on.replace('{n}', nf(house + 1));
+    $('pay').textContent = T.endb;
   } else {
     house = (house + 3) % 8; line(house, false); online = false;
-    $('net-note').textContent = `House ${house + 1}: the plan ended, so the line is off.`;
-    $('pay').textContent = 'Pay the bill';
+    $('net-note').textContent = T.off.replace('{n}', nf(house + 1));
+    $('pay').textContent = T.payb;
   }
 });
 
@@ -293,9 +318,9 @@ function play(i) {
   const me = ++run, [q, a] = CHAT[i];
   picks.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
   cin.textContent = q; pop(cin); cout.classList.remove('sent');
-  const done = () => { cout.textContent = a; send.disabled = false; send.textContent = 'Send the reply'; note.textContent = 'The draft is ready. Read it, then send.'; };
+  const done = () => { cout.textContent = a; send.disabled = false; note.textContent = T.ready; };
   if (calm.matches || paused) { done(); return; }
-  send.disabled = true; send.textContent = 'Send the reply'; note.textContent = 'AI is writing a draft.'; cout.textContent = '…'; pop(cout);
+  send.disabled = true; note.textContent = T.writing; cout.textContent = '…'; pop(cout);
   const parts = graphemes(a); let k = 0;
   setTimeout(function type() {
     if (me !== run) return;
@@ -306,9 +331,16 @@ function play(i) {
 picks.forEach((b, i) => b.addEventListener('click', () => play(i)));
 send.addEventListener('click', () => {
   cout.classList.add('sent'); pop(cout); send.disabled = true;
-  note.textContent = 'Sent. The customer has an answer and you typed nothing.';
+  note.textContent = T.sent;
 });
-const chatSeen = new IntersectionObserver(es => { if (es[0].isIntersecting) { chatSeen.disconnect(); play(0); } }, { threshold: .6 });
+const chatSeen = new IntersectionObserver(es => { if (es[0].isIntersecting) { chatSeen.disconnect(); if (!run) play(0); } }, { threshold: .6 });
 chatSeen.observe(document.querySelector('.chat'));
+
+/* ---------- Phone menu ---------- */
+const burger = $('burger');
+const menu = open => { burger.setAttribute('aria-expanded', open); bar.classList.toggle('open', open); };
+burger.addEventListener('click', () => menu(!bar.classList.contains('open')));
+all('#menu a').forEach(a => a.addEventListener('click', () => menu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) { menu(false); burger.focus(); } });
 
 build(); onScroll();

@@ -4,15 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Udoyi: business software and AI automation</title>
-<meta name="description" content="Udoyi builds online shops, internet billing and AI automation for businesses in Bangladesh.">
-<meta name="theme-color" content="#C6B8FF">
+<meta name="description" content="A software company in Dhaka. Online shops, internet billing and AI automation for businesses in Bangladesh.">
+<meta property="og:title" content="Udoyi: business software and AI automation">
+<meta property="og:description" content="A software company in Dhaka. Online shops, internet billing and AI automation for businesses in Bangladesh.">
+<meta property="og:image" content="https://md-alaminislam.github.io/udoyi/share.jpg">
+<meta name="theme-color" content="#CFC6FF">
 <!-- Test version: remove the next line when this becomes the main site. -->
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="bn" href="bn.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&amp;family=Anek+Latin:wdth,wght@75..125,400..800&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -20,7 +24,7 @@
 
 <header id="bar">
   <a class="logo" href="#top">Udoyi</a>
-  <nav aria-label="Main">
+  <nav id="menu" aria-label="Menu">
     <a href="#products">Dokanbase</a>
     <a href="#isp">Udoyi ISP</a>
     <a href="#ai">AI automation</a>
@@ -28,8 +32,9 @@
     <a href="#questions">Questions</a>
   </nav>
   <div class="bar-end">
-    <a href="https://udoyi.com/bn" lang="bn">বাংলা</a>
+    <a href="bn.html" lang="bn">বাংলা</a>
     <a class="btn btn-ink" data-contact href="https://udoyi.com/en/contact"><span data-label>Talk to us</span></a>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
 </header>
 
@@ -39,31 +44,30 @@
     <canvas id="sky" aria-hidden="true"></canvas>
 
     <div class="beat beat-open" data-beat="0">
+      <p class="what">Software company in Dhaka</p>
       <h1>Go home before dark.</h1>
-      <div class="open-side">
-        <p>We build online shops, internet billing and AI automation for businesses in Bangladesh, so the day’s work ends with the day.</p>
-        <a class="btn btn-ink" data-contact href="https://udoyi.com/en/contact">Talk to a developer</a>
-      </div>
+      <p class="sub">Online shops, internet billing and AI automation that finish the day’s work while there is still daylight.</p>
+      <div class="acts"><a class="btn btn-ink" data-contact href="https://udoyi.com/en/contact">Talk to a developer</a><a class="txt" href="#products">See the products</a></div>
     </div>
 
     <div class="beat" data-beat="1">
-      <div class="say"><h2>The shop opens with the stock counted</h2><p>Every sale takes the item off the shelf count, so you know what to buy today.</p></div>
-      <div class="card"><h3>Dokanbase</h3><dl><div><dt>Cotton shirt, L</dt><dd><b data-n="3">3</b> left</dd></div><div><dt>Cotton shirt, M</dt><dd><b data-n="21">21</b> left</dd></div><div><dt>Parcels ready for courier</dt><dd><b data-n="11">11</b></dd></div></dl><small>Sample data</small></div>
+      <div class="say"><h2>The shop opens with everything in one place</h2><p>Orders, stock, customers and payments, on one screen.</p></div>
+      <figure class="shot"><img src="shop-dashboard.webp" width="1192" height="789" alt="Dokanbase dashboard with revenue, orders and a chart"><figcaption>Dokanbase, sample data</figcaption></figure>
     </div>
 
     <div class="beat" data-beat="2">
-      <div class="say"><h2>Bills go out, payments come in</h2><p>A paid bill keeps the line on. An ended plan stops it by itself.</p></div>
-      <div class="card"><h3>Udoyi ISP</h3><dl><div><dt>Bills sent</dt><dd><b data-n="412">412</b></dd></div><div><dt>Paid today</dt><dd><b data-n="37">37</b></dd></div><div><dt>Plans ending today</dt><dd><b data-n="9">9</b></dd></div></dl><small>Sample data</small></div>
+      <div class="say"><h2>Payments come in and add themselves up</h2><p>By day, by zone, by bKash, Nagad or cash.</p></div>
+      <figure class="shot"><img src="isp-report.webp" width="1192" height="789" alt="Udoyi ISP report of payments collected by day and method"><figcaption>Udoyi ISP, sample data</figcaption></figure>
     </div>
 
     <div class="beat" data-beat="3">
-      <div class="say"><h2>The common questions answer themselves</h2><p>AI drafts the reply. You read it and press send, or change it first.</p></div>
-      <div class="card"><h3>AI automation</h3><dl><div><dt>Replies drafted</dt><dd><b data-n="26">26</b></dd></div><div><dt>Waiting for you</dt><dd><b data-n="2">2</b></dd></div><div><dt>Invoices read into the sheet</dt><dd><b data-n="8">8</b></dd></div></dl><small>Sample data</small></div>
+      <div class="say"><h2>The common questions get answered</h2><p>AI drafts the reply. You read it and press send.</p></div>
+      <div class="card mini" lang="bn"><p class="in">আপনারা কি সিলেটে ডেলিভারি দেন?</p><p class="out">জি, সিলেটে ডেলিভারি দিই। ঠিকানাটা পাঠালে অর্ডার নিয়ে নিচ্ছি।</p><small lang="en">sample data</small></div>
     </div>
 
     <div class="beat" data-beat="4">
-      <div class="say"><h2>The day’s sum is done. Lock the door.</h2><p>Sales, payments and dues are added up as they happen. Nothing is left to add at night.</p></div>
-      <div class="card"><h3>Closing time</h3><dl><div><dt>Sales today</dt><dd>৳<b data-n="62630">62,630</b></dd></div><div><dt>Still to collect</dt><dd>৳<b data-n="8400">8,400</b></dd></div><div><dt>Sums to do by hand</dt><dd><b data-n="0">0</b></dd></div></dl><small>Sample data</small></div>
+      <div class="say"><h2>The day’s sum is done. Lock the door.</h2><p>Nothing is left to add at night.</p></div>
+      <div class="card"><dl><div><dt>Sales today</dt><dd>৳<b data-n="62630">62,630</b></dd></div><div><dt>Still to collect</dt><dd>৳<b data-n="8400">8,400</b></dd></div><div><dt>Sums to do by hand</dt><dd><b data-n="0">0</b></dd></div></dl><small>sample data</small></div>
     </div>
 
     <div class="ground">
@@ -76,43 +80,39 @@
   </div>
 </section>
 
-<section class="belief">
-  <p id="belief">Udoy is the Bangla word for sunrise. We want the software we build to make the start of a working day easier: no late-night sums, no lost notebooks.</p>
-</section>
+<section class="belief"><p id="belief">Udoy is the Bangla word for sunrise. We want the software we build to make the start of a working day easier: no late-night sums, no lost notebooks.</p></section>
 
-<section id="products" class="sec shop">
-  <div class="wrap two">
-    <div class="copy">
-      <h2 class="rise">Dokanbase</h2>
-      <p class="lead">An online shop under your own name. Orders, stock, customers, bKash and Nagad payments and local couriers in one place.</p>
-      <div class="acts"><a class="btn btn-ink" data-contact href="https://udoyi.com/en/contact">Ask for Dokanbase</a><a class="txt" href="https://udoyi.com/en/work">See the screens</a></div>
+<section id="products" class="sec">
+  <div class="wrap">
+    <div class="head"><h2 class="rise">Dokanbase</h2><div><p class="lead">An online shop under your own name. Orders, stock, customers, bKash and Nagad payments and local couriers in one place.</p><div class="acts"><a class="btn btn-ink" data-contact href="https://udoyi.com/en/contact">Ask for Dokanbase</a><a class="txt" href="https://udoyi.com/en/work">See the screens</a></div></div></div>
+    <div class="stage stage-shop">
+      <div class="disc" aria-hidden="true"></div>
+      <img class="big" src="shop-orders.webp" width="1222" height="789" loading="lazy" alt="Dokanbase order list with delivery and payment status">
+      <div class="live"><div class="live-top"><span>Sales today</span><strong id="sales">৳</strong></div><ul id="orders" aria-label="Example orders"></ul></div>
     </div>
-    <div class="board">
-      <div class="board-top"><div><span>Sales today</span><strong id="sales">৳7,100</strong></div><small>Sample data</small></div>
-      <ul id="orders" class="orders" aria-label="Example orders"></ul>
-    </div>
+    <p class="note">The screens are from our own software, filled with sample data.</p>
   </div>
 </section>
 
-<section id="isp" class="sec isp">
-  <div class="wrap two flip">
-    <div class="copy">
-      <h2 class="rise">Udoyi ISP</h2>
-      <p class="lead">Subscribers, monthly bills, payments and MikroTik routers for internet providers. When a plan ends, the connection stops by itself.</p>
-      <div class="acts"><a class="btn btn-white" data-contact href="https://udoyi.com/en/contact">Ask for Udoyi ISP</a><a class="txt" href="https://udoyi.com/en/work">See the screens</a></div>
-    </div>
-    <div class="net">
-      <svg id="net" viewBox="0 -18 640 458" role="img" aria-label="A router connected to eight homes"></svg>
-      <div class="net-bar"><p id="net-note" aria-live="polite">House 6: the plan ended, so the line is off.</p><button type="button" class="btn btn-sun" id="pay">Pay the bill</button></div>
+<section id="isp" class="sec">
+  <div class="wrap">
+    <div class="head"><h2 class="rise">Udoyi ISP</h2><div><p class="lead">Subscribers, monthly bills, payments and MikroTik routers for internet providers. When a plan ends, the connection stops by itself.</p><div class="acts"><a class="btn btn-ink" data-contact href="https://udoyi.com/en/contact">Ask for Udoyi ISP</a><a class="txt" href="https://udoyi.com/en/work">See the screens</a></div></div></div>
+    <div class="stage stage-isp">
+      <img class="big" src="isp-customers.webp" width="1222" height="789" loading="lazy" alt="Udoyi ISP customer list with zone, package, bill and status">
+      <div class="net">
+        <svg id="net" viewBox="0 -18 640 458" role="img" aria-label="A router connected to eight homes"></svg>
+        <p id="net-note" aria-live="polite">House 6: the plan ended, so the line is off.</p><button type="button" class="btn btn-sun" id="pay">Pay the bill</button>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="ai" class="sec ai">
-  <div class="wrap">
-    <div class="ai-head">
+  <div class="wrap two">
+    <div class="copy">
       <h2 class="rise">Let AI answer it. You approve it.</h2>
       <p class="lead">We automate the work you repeat every day: common messages, and details copied out of documents. A person still has the last word.</p>
+      <a class="btn btn-sun" data-contact href="https://udoyi.com/en/contact">Ask about AI automation</a>
     </div>
     <div class="desk">
       <div class="pick" role="group" aria-label="Choose a customer message">
@@ -129,15 +129,25 @@
   </div>
 </section>
 
+<section class="sec custom">
+  <div class="wrap two">
+    <div class="copy"><h2 class="rise">Still running on a notebook?</h2></div>
+    <div class="copy"><p class="lead">We make custom software for work that now lives in notebooks and spreadsheets. We learn how you work first, then build only what you need.</p>
+      <h3>Coming soon</h3>
+      <dl class="soon"><div><dt>Student consultancy software</dt><dd>Keeps student details and applications in order for study-abroad consultancies.</dd></div><div><dt>Repeat customers for restaurants</dt><dd>Guests scan a QR code to share their number, and the restaurant can invite them back with an offer.</dd></div></dl>
+    </div>
+  </div>
+</section>
+
 <section id="process" class="sec process">
   <div class="wrap">
     <h2 class="rise">The person you call is the person who builds it</h2>
     <p class="lead">Nothing gets lost on the way. We speak Bangla and English, and we work from Badda, Dhaka.</p>
     <ol class="steps">
-      <li><svg viewBox="0 0 300 200" aria-hidden="true" style="background:#C6B8FF"><circle cx="150" cy="218" r="84" fill="#2A50F0"/></svg><h3>We listen</h3><p>You show us how the work is done today and where it gets stuck.</p></li>
-      <li><svg viewBox="0 0 300 200" aria-hidden="true" style="background:#2A50F0"><circle cx="150" cy="178" r="84" fill="#C6B8FF"/></svg><h3>We write it down</h3><p>Before we start, you get in writing what we will build and what it costs.</p></li>
-      <li><svg viewBox="0 0 300 200" aria-hidden="true" style="background:#FFC526"><circle cx="150" cy="136" r="84" fill="#FF5C22"/></svg><h3>You see it early</h3><p>You try working parts while we build, and tell us what to change.</p></li>
-      <li><svg viewBox="0 0 300 200" aria-hidden="true" style="background:#FF5C22"><circle cx="150" cy="100" r="76" fill="#FFC526"/></svg><h3>We launch it together</h3><p>We put it into use and show your team how it works.</p></li>
+      <li><svg viewBox="0 0 300 200" aria-hidden="true" style="background:#CFC6FF"><circle cx="150" cy="218" r="84" fill="#2F5BFF"/></svg><h3>We listen</h3><p>You show us how the work is done today and where it gets stuck.</p></li>
+      <li><svg viewBox="0 0 300 200" aria-hidden="true" style="background:#2F5BFF"><circle cx="150" cy="178" r="84" fill="#CFC6FF"/></svg><h3>We write it down</h3><p>Before we start, you get in writing what we will build, what we will not, and what it costs.</p></li>
+      <li><svg viewBox="0 0 300 200" aria-hidden="true" style="background:#FFCB45"><circle cx="150" cy="136" r="84" fill="#FF5E26"/></svg><h3>You see it early</h3><p>You try working parts while we build, and tell us what to change.</p></li>
+      <li><svg viewBox="0 0 300 200" aria-hidden="true" style="background:#FF5E26"><circle cx="150" cy="100" r="76" fill="#FFCB45"/></svg><h3>We launch it together</h3><p>We put it into use and show your team how it works.</p></li>
     </ol>
   </div>
 </section>
@@ -158,6 +168,7 @@
   <div class="end-sun" id="endsun" aria-hidden="true"></div>
   <div class="wrap">
     <h2 class="rise">Tell us what keeps you late</h2>
+    <p class="lead">A line or two is enough.</p>
     <a class="btn btn-ink btn-big" data-contact href="https://udoyi.com/en/contact"><span data-label>Talk to us</span></a>
   </div>
   <footer>
@@ -165,6 +176,7 @@
     <nav aria-label="Footer"><a href="https://udoyi.com/en/work">Our work</a><a href="https://udoyi.com/en/blog">Blog</a><a href="https://udoyi.com/en/about">About</a><a href="https://udoyi.com/en/contact">Contact</a></nav>
   </footer>
 </section>
-<script src="script.js?v=2"></script>
+<script>window.TEXT = {"num": "en-US", "am": "am", "pm": "pm", "whatsapp": "WhatsApp us", "play": "Play motion", "pause": "Pause motion", "tags": ["New", "Packed", "With courier", "Delivered"], "pay": {"b": "bKash", "n": "Nagad", "c": "Cash"}, "house": "House", "router": "Router", "on": "House {n}: paid. The line is back on.", "off": "House {n}: the plan ended, so the line is off.", "payb": "Pay the bill", "endb": "End another plan", "writing": "AI is writing a draft.", "ready": "The draft is ready. Read it, then send.", "sent": "Sent. The customer has an answer and you typed nothing.", "hot": "^(sunrise|late-night|sums,|lost|notebooks)"};</script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
