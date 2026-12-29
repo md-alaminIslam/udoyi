@@ -28,14 +28,14 @@ const cv = $('sky'), cx = cv.getContext('2d');
 const day = document.querySelector('.day'), bar = $('bar');
 const beats = all('.beat'), stops = all('[data-stop]');
 let light = false;
-let W = 0, H = 0, dpr = 1, city = [], t = 0, drift = 0, lastBeat = 0;
+let W = 0, H = 0, dpr = 1, city = [], gh = 88, t = 0, drift = 0, lastBeat = 0;
 
 // A fixed random sequence, so the city is the same on every visit.
 function seeded(n) { return () => ((n = (n * 16807) % 2147483647) - 1) / 2147483646; }
 
 function build() {
   dpr = light ? 1 : Math.min(2, devicePixelRatio || 1);
-  W = cv.clientWidth; H = cv.clientHeight;
+  W = cv.clientWidth; H = cv.clientHeight; gh = document.querySelector('.ground').offsetHeight;
   cv.width = W * dpr; cv.height = H * dpr;
   const r = seeded(77), unit = Math.max(W, 700) / 1440;
   city = [[.15, .27, 62], [.05, .17, 84]].map(([lo, hi, w]) => {
@@ -51,7 +51,7 @@ function build() {
   });
 }
 
-const groundH = () => (W > 820 ? 88 : 96);
+const groundH = () => gh, upright = () => W <= 820 && H > W;
 
 function rows(row, color, shift, lit) {
   const base = H - groundH();
@@ -97,12 +97,12 @@ function rickshaw(x, y, s, hood, roll, body) {
 function sunAt(v) {
   // the sun crosses from right to left, so it never rises behind the headline
   const a = Math.PI * (.1 + .8 * v / 4), base = H - groundH();
-  const phone = W <= 820;
+  const phone = upright();
   const up = Math.sin(a), size = Math.max(46, Math.min(W * .08, H * .135)) * (1.75 - .75 * up);
   // it stays in the gap beside the text on wide screens, and below the text on phones
   return phone
-    ? { x: W * (.5 + .36 * Math.cos(a)), y: base - 150 - (base - H * .5 - 150) * up, r: size }
-    : { x: W * (.665 + .175 * Math.cos(a)), y: base - (base - 190) * up, r: size };
+    ? { x: W * (.5 + .36 * Math.cos(a)), y: base - Math.min(150, H * .16) - (base - H * .5 - Math.min(150, H * .16)) * up, r: size }
+    : { x: W * (.665 + .175 * Math.cos(a)), y: base - (base - Math.min(190, H * .42)) * up, r: size };
 }
 
 function scene(i) {
@@ -112,7 +112,7 @@ function scene(i) {
   const breathe = 1 + .03 * Math.sin(drift * 1.1);
   for (const k of [5.6, 3.6, 2.1]) { cx.beginPath(); cx.arc(s.x, s.y, s.r * k * breathe, 0, 7); cx.fill(); }
   cx.fillStyle = p.sun; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill();
-  if (i < 2 && W > 820) {
+  if (i < 2 && !upright()) {
     cx.strokeStyle = INK; cx.lineWidth = 2.5; cx.lineCap = 'round';
     for (let b = 0; b < 6; b++) {
       const from = W * .62, x = from + (b * 57 + (b % 2) * 20 + drift * 26 + t * 260) % (W - from + 40);
@@ -140,9 +140,9 @@ function draw() {
     if (wave < 1) { cx.beginPath(); cx.arc(s.x, s.y, s.r + (far - s.r) * wave * wave * (3 - 2 * wave), 0, 7); cx.clip(); }
     scene(i + 1); cx.restore();
   }
-  const g = groundH(), size = W > 820 ? 1.15 : .72;
+  const g = groundH(), small = H < 700, size = upright() ? (small ? .52 : .72) : Math.min(1.15, H / 640);
   cx.fillStyle = INK; cx.fillRect(0, H - g, W, g);
-  const x = W * ((W > 820 ? .06 : .13) + (W > 820 ? .8 : .6) * t / 4), k = f > .5 ? i + 1 : i;
+  const x = W * (upright() ? (small ? .6 + .16 * t / 4 : .13 + .6 * t / 4) : .43 + .45 * t / 4), k = f > .5 ? i + 1 : i;
   rickshaw(x, H - g + 1, size, SKY[k].hood, x / (21 * size), k === 4 ? '#CFC6FF' : INK);
 }
 
@@ -222,7 +222,8 @@ function onScroll() {
   dirty = true;
 }
 addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', () => { build(); onScroll(); });
+// The phone's address bar sliding away also fires this; redraw only when the scene really changed size.
+addEventListener('resize', () => { if (cv.clientWidth !== W || cv.clientHeight !== H) build(); onScroll(); });
 calm.addEventListener('change', onScroll);
 
 // On a slow phone the scene is drawn at a lower resolution instead of stuttering.

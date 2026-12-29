@@ -42,8 +42,8 @@ small,.note{font-size:16px;color:var(--mute)}
 .burger{display:none;background:none;border:0;min-height:44px;padding:0;font-weight:700}
 
 /* the day */
-.day{height:420vh;background:var(--lav)}
-.scene{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.day{height:420vh;background:var(--ink)}
+.scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #sky{position:absolute;inset:0;width:100%;height:100%}
 .beat{position:absolute;inset:0 0 27% 0;display:flex;align-items:center;justify-content:space-between;gap:clamp(30px,5vw,90px);padding:84px var(--pad) 0;visibility:hidden;opacity:0}
 .beat[data-beat="0"]{visibility:visible;opacity:1}
@@ -72,7 +72,7 @@ h1{font-size:clamp(50px,min(10.2vw,20vh),196px);line-height:.9;letter-spacing:-.
 .stops{display:flex;gap:clamp(4px,2vw,30px)}
 .stops button,.pause{background:none;border:0;min-height:44px;padding:0 8px;color:#C9CAD6;font-weight:600;white-space:nowrap}
 .stops button[aria-current]{color:var(--yel)}
-.pause{font-size:16px;min-width:9.5em;text-align:right}
+.pause{font-size:16px;min-width:9.5em;text-align:right;white-space:nowrap}
 
 .belief{background:var(--ink);color:#fff;padding:clamp(100px,18vh,210px) var(--pad)}
 .belief p{max-width:1300px;margin:0 auto;font-size:clamp(32px,4.7vw,76px);font-weight:700;font-stretch:112%;line-height:1.14;letter-spacing:-.015em}
@@ -168,7 +168,8 @@ details p{max-width:34em;padding:4px 0 10px}
 .end .wrap{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:30px;text-align:center}
 .end h2{font-size:clamp(48px,9vw,160px);line-height:.92;max-width:7.5em}
 footer{position:relative;background:var(--ink);color:#C9CAD6;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;padding:26px var(--pad)}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 26px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 26px}
+footer p,footer nav a{padding:9px 0}
 
 /* Bangla letters need more height and less width */
 :lang(bn) h1{font-size:clamp(46px,min(8.4vw,17vh),160px);line-height:1.12;letter-spacing:0;font-stretch:112%}
@@ -192,14 +193,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 26px}
   .day{height:400vh}
   .beat{flex-direction:column;align-items:flex-start;justify-content:center;gap:20px;inset-block-end:25%;padding-top:74px}
   .beat-open{justify-content:flex-end;gap:14px;inset-block-end:33%}
-  .what{font-size:19px}h1{font-size:clamp(48px,15.6vw,104px)}.sub{font-size:19px}
-  :lang(bn) h1{font-size:clamp(42px,13vw,88px)}
+  .what{font-size:19px}h1{font-size:clamp(42px,min(15.6vw,11.4vh),124px)}.sub{font-size:19px}
+  :lang(bn) h1{font-size:clamp(38px,min(13vw,9.6vh),108px)}
   .say{flex:none;max-width:100%;gap:10px}.say h2,:lang(bn) .say h2{font-size:clamp(28px,8vw,50px)}.say p{font-size:18px}
   .shot{width:100%}
-  .shot img{width:100%;aspect-ratio:1.25;object-fit:cover;object-position:62% 0}
+  .shot img{width:100%;height:min(80vw,calc(75vh - 300px));height:min(80vw,calc(75svh - 300px));object-fit:cover;object-position:62% 0}
   .card{width:100%;padding:12px 20px}.card b{font-size:25px}.mini{padding-top:18px}.mini p{font-size:19px;padding:11px 16px}
   .ground{height:96px;flex-wrap:wrap;gap:0 12px;align-content:center}
-  .clock{font-size:25px}.stops{order:3;width:100%;justify-content:space-between}.stops button{padding:0;font-size:16px;min-width:44px}
+  .clock{font-size:25px;min-width:0}.pause{min-width:0;padding:0}.stops{order:3;width:100%;justify-content:space-between}.stops button{padding:0;font-size:16px;min-width:44px}
   .stage-shop{padding:18px 18px 22px}
   .stage .big{height:300px;width:100%;object-fit:cover;object-position:38% 0}
   .live{position:relative;inset:auto;width:auto;margin-top:-40px}
@@ -212,4 +213,64 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 26px}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rise .w>span,.js .steps circle{transform:none}
+}
+
+/* tablets held upright: the text gets less room than on a phone, relative to the picture */
+@media (min-width:560px) and (max-width:820px) and (orientation:portrait){
+  .say h2,:lang(bn) .say h2{font-size:clamp(38px,6.6vw,54px)}
+  .say p,.sub{font-size:21px}
+  .shot img{height:min(66vw,calc(75vh - 360px))}
+  .stage .big{height:auto;max-height:420px}
+}
+/* small phones */
+@media (max-width:820px) and (max-height:700px) and (orientation:portrait){
+  .beat{gap:14px;padding-top:68px;inset-block-end:19%}
+  .beat-open{gap:10px;inset-block-end:25%}
+  .what{font-size:17px}.sub{font-size:17px;line-height:1.35}
+  .beat .acts{gap:2px 16px}
+  .beat .btn{padding:11px 18px;font-size:16px}.beat .txt{font-size:16px}
+  .say h2,:lang(bn) .say h2{font-size:clamp(24px,7.4vw,30px)}.say{gap:6px}.say p{font-size:16px;line-height:1.35}
+  .shot figcaption{padding-top:6px}
+  .shot img{height:calc(81vh - 262px);height:calc(81svh - 262px)}
+  .mini{gap:8px;padding-top:14px}.mini p{font-size:17px;padding:9px 14px}
+  .card dl div{padding:8px 0}
+}
+@media (max-width:380px){
+  .live{padding:16px 16px 4px;margin-inline:-6px}
+  #orders li{gap:8px;font-size:16px}.tag{font-size:14px;padding:4px 10px}
+  .live-top strong{font-size:29px}
+  .stops button{font-size:15px;min-width:0}
+}
+@media (max-width:350px){
+  #bar .btn{display:none}
+  :lang(bn) .stops button{font-size:13.5px}
+  .clock{font-size:22px}
+}
+/* low laptop screens */
+@media (min-width:821px) and (max-height:760px){
+  .beat{padding-top:72px;inset-block-end:23%}
+  .beat-open{gap:12px;inset-block-end:19%}
+  .what,.sub{font-size:19px}
+  h1{font-size:min(10vw,17.5vh)}:lang(bn) h1{font-size:min(8.2vw,15vh)}
+  .shot{width:min(50vw,74vh)}.shot figcaption{text-align:right}
+}
+/* a phone turned on its side */
+@media (max-height:520px) and (orientation:landscape){
+  #bar{padding-block:8px}
+  .beat,.beat-open{padding-top:58px;inset-block-end:52px;gap:28px}
+  .beat{flex-direction:row;align-items:center;justify-content:space-between}
+  .beat-open{flex-direction:column;align-items:flex-start;justify-content:center;gap:7px}
+  .what,.sub,.say p{font-size:16px;line-height:1.35}
+  h1{font-size:min(9.4vw,19vh)}:lang(bn) h1{font-size:min(7.6vw,16vh)}
+  .beat .btn{padding:9px 20px;font-size:16px}.beat .txt{font-size:16px;padding:6px 0}
+  .say{flex:1 1 0;gap:8px}.say h2,:lang(bn) .say h2{font-size:clamp(22px,7.6vh,30px)}
+  .shot{width:min(44vw,80vh)}.shot img{height:auto}.shot figcaption{padding-top:4px;font-size:14px;text-align:right}
+  .beat .txt{display:none}
+  .card{width:min(360px,44vw);padding:8px 20px}.card dl div{padding:6px 0}.card b{font-size:21px}
+  .card small{padding-top:4px;font-size:14px}
+  .mini{width:min(400px,46vw);gap:8px;padding:14px 16px 10px}.mini p{font-size:16px;padding:8px 14px}
+  .ground{height:48px;flex-wrap:nowrap}
+  .clock{font-size:21px}
+  .stops{order:0;width:auto;gap:14px}.stops button,.pause{font-size:15px}
+  .end{min-height:0}
 }
