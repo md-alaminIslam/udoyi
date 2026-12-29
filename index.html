@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Udoyi: business software and AI automation</title>
+<meta name="description" content="Udoyi builds online shops, internet billing and AI automation for businesses in Bangladesh.">
+<!-- Test version: remove the next line when this becomes the main site. -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&amp;family=Anek+Latin:wdth,wght@75..125,400..800&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div style="font-family: 'Anek Latin', 'Anek Bangla', sans-serif; font-size: 19px; line-height: 1.5; color: #0E0F13; background: #FFFFFF; position: relative">
+
+<section id="hero" style="background: #FFC526; color: #0E0F13; transition: background-color .35s, color .35s">
+<header style="box-sizing: border-box; max-width: 1320px; margin: 0 auto; padding: 20px clamp(20px, 4vw, 60px); display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#top" style="font-size: 30px; font-weight: 800; font-stretch: 115%; text-decoration: none">Udoyi</a>
+<nav class="navlinks" aria-label="Main" style="display: flex; gap: 30px; font-size: 18px; font-weight: 500">
+<a href="#dokanbase" style="text-decoration: none">Dokanbase</a>
+<a href="#isp" style="text-decoration: none">Udoyi ISP</a>
+<a href="#ai" style="text-decoration: none">AI automation</a>
+<a href="#process" style="text-decoration: none">How we work</a>
+<a href="#questions" style="text-decoration: none">Questions</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 20px">
+<a href="https://udoyi.com/bn" lang="bn" style="font-weight: 600; text-decoration: none; padding: 10px 0">বাংলা</a>
+<a data-contact href="https://udoyi.com/en/contact" style="background: #0E0F13; color: #FFFFFF; border: 1px solid #8A8C98; border-radius: 999px; padding: 11px 22px; font-weight: 700; text-decoration: none; white-space: nowrap"><span data-label>Talk to us</span></a>
+</div>
+</header>
+
+<div id="top" style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: clamp(36px, 5vw, 72px) clamp(20px, 4vw, 60px) 0; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 60px">
+<h1 style="font-size: clamp(44px, 7.4vw, 108px); line-height: .98; letter-spacing: -.025em; flex: 999 1 640px; max-width: 900px">Go home before dark.</h1>
+<div style="flex: 1 1 320px; max-width: 420px; display: flex; flex-direction: column; gap: 22px">
+<p style="font-size: 21px">We build online shops, internet billing and AI automation for businesses in Bangladesh, so the day's work ends with the day.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<a data-contact href="https://udoyi.com/en/contact" style="background: #FF5C22; color: #0E0F13; border-radius: 999px; padding: 14px 28px; font-weight: 700; text-decoration: none">Talk to a developer</a>
+<a href="#dokanbase" style="font-weight: 700; padding: 10px 0">See the products</a>
+</div>
+</div>
+</div>
+
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 60px); box-sizing: border-box">
+<svg viewBox="0 0 1200 330" style="display: block; width: 100%; margin-top: 8px" role="img" aria-label="The sun crossing the sky over a working day">
+<path d="M80 330 A520 270 0 0 1 1120 330" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 12" stroke-linecap="round" opacity=".6"></path>
+<circle id="sundisc" cx="232.3" cy="139.1" r="58" fill="#FF5C22"></circle>
+</svg>
+</div>
+</section>
+
+<section aria-label="A working day" style="background: #0E0F13; color: #FFFFFF">
+<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: 22px clamp(20px, 4vw, 60px) 56px; display: flex; flex-direction: column; gap: 30px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label for="sun" style="font-size: 17px; color: #C9CAD2">Move the sun to see what the software does at each hour</label>
+<input id="sun" type="range" min="6" max="18" step="0.25" value="9" aria-valuetext="9 am" style="width: 100%; height: 44px; margin: 0; cursor: grab">
+<div style="display: flex; justify-content: space-between">
+<button type="button" class="stop" data-h="6" aria-pressed="false">6 am</button>
+<button type="button" class="stop" data-h="9" aria-pressed="true">9 am</button>
+<button type="button" class="stop" data-h="12" aria-pressed="false">12</button>
+<button type="button" class="stop" data-h="15" aria-pressed="false">3 pm</button>
+<button type="button" class="stop" data-h="18" aria-pressed="false">6 pm</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 60px; align-items: flex-start">
+<div aria-live="polite" style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px; min-height: 190px">
+<p style="color: #FFC526; font-weight: 700" id="d-product">Dokanbase</p>
+<h2 style="font-size: clamp(28px, 3.2vw, 44px); line-height: 1.1" id="d-title">The shop opens with the stock counted</h2>
+<p style="color: #C9CAD2; max-width: 520px" id="d-text">Every sale takes the item off the shelf count, so you know what to buy today.</p>
+</div>
+<div style="flex: 1 1 420px; background: #FFFFFF; color: #0E0F13; border-radius: 6px; padding: 8px 22px">
+<div id="d-rows"><div class="row"><span>Cotton shirt, L</span><strong>3 left</strong></div><div class="row"><span>Cotton shirt, M</span><strong>21 left</strong></div><div class="row"><span>Parcels ready for courier</span><strong>11</strong></div></div>
+<p style="font-size: 15px; color: #5B5D68; padding: 10px 0">Sample data</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="dokanbase" style="background: #FFC526">
+<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 60px); display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: center">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 20px">
+<p style="font-size: 26px; font-weight: 700">9 am, the shop opens</p>
+<h2 style="font-size: clamp(38px, 5vw, 70px); line-height: 1">Dokanbase</h2>
+<p style="font-size: 21px; max-width: 460px">An online shop under your own name. Orders, stock, customers, bKash and Nagad payments and local couriers in one place.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<a data-contact href="https://udoyi.com/en/contact" style="background: #0E0F13; color: #FFFFFF; border-radius: 999px; padding: 14px 28px; font-weight: 700; text-decoration: none">Ask for Dokanbase</a>
+<a href="https://udoyi.com/en/work" style="font-weight: 700; padding: 10px 0">See the screens</a>
+</div>
+</div>
+<div style="flex: 1.4 1 440px; min-width: 0; background: #FFFFFF; border-radius: 6px; padding: clamp(18px, 2vw, 30px); box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px"><h3 style="font-size: 24px">Orders</h3><span style="font-size: 15px; color: #5B5D68">Sample data</span></div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 430px; border-collapse: collapse; font-size: 17px; text-align: left">
+<thead><tr style="color: #5B5D68"><th scope="col" style="padding: 10px 8px 10px 0; font-weight: 500">Order</th><th scope="col" style="padding: 10px 8px; font-weight: 500">Payment</th><th scope="col" style="padding: 10px 8px; font-weight: 500">Status</th><th scope="col" style="padding: 10px 0; font-weight: 500; text-align: right">Total</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #E4E5EA"><td style="padding: 14px 8px 14px 0; font-weight: 700">NM-1060</td><td style="padding: 14px 8px">bKash</td><td style="padding: 14px 8px">Packed</td><td style="padding: 14px 0; text-align: right; font-weight: 700">৳1,850</td></tr>
+<tr style="border-top: 1px solid #E4E5EA"><td style="padding: 14px 8px 14px 0; font-weight: 700">NM-1059</td><td style="padding: 14px 8px">Nagad</td><td style="padding: 14px 8px">With courier</td><td style="padding: 14px 0; text-align: right; font-weight: 700">৳920</td></tr>
+<tr style="border-top: 1px solid #E4E5EA"><td style="padding: 14px 8px 14px 0; font-weight: 700">NM-1058</td><td style="padding: 14px 8px">Cash</td><td style="padding: 14px 8px">New</td><td style="padding: 14px 0; text-align: right; font-weight: 700">৳2,400</td></tr>
+<tr style="border-top: 1px solid #E4E5EA"><td style="padding: 14px 8px 14px 0; font-weight: 700">NM-1057</td><td style="padding: 14px 8px">bKash</td><td style="padding: 14px 8px">Delivered</td><td style="padding: 14px 0; text-align: right; font-weight: 700">৳1,150</td></tr>
+<tr style="border-top: 1px solid #E4E5EA"><td style="padding: 14px 8px 14px 0; font-weight: 700">NM-1056</td><td style="padding: 14px 8px">Cash</td><td style="padding: 14px 8px">Delivered</td><td style="padding: 14px 0; text-align: right; font-weight: 700">৳780</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<section id="isp" style="background: #2A50F0; color: #FFFFFF">
+<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 60px); display: flex; flex-wrap: wrap-reverse; gap: 44px 64px; align-items: center">
+<div style="flex: 1.4 1 440px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; color: #0E0F13">
+<div style="background: #FFFFFF; border-radius: 6px; padding: 24px"><p style="color: #5B5D68">Connected now</p><p style="font-size: 54px; font-weight: 800; line-height: 1.15">412</p><p style="font-size: 17px">MikroTik router, Badda zone</p></div>
+<div style="background: #C6B8FF; border-radius: 6px; padding: 24px"><p>Plans ending today</p><p style="font-size: 54px; font-weight: 800; line-height: 1.15">9</p><p style="font-size: 17px">Stop by themselves if unpaid</p></div>
+<div style="grid-column: 1 / -1; background: #FFFFFF; border-radius: 6px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; gap: 16px"><strong>December bills collected</strong><strong>78%</strong></div>
+<div style="height: 18px; background: #E4E5EA; border-radius: 999px; overflow: hidden"><div style="width: 78%; height: 100%; background: #FF5C22"></div></div>
+<p style="font-size: 15px; color: #5B5D68">Sample data</p>
+</div>
+</div>
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 20px">
+<p style="font-size: 26px; font-weight: 700">Noon, the bills go out</p>
+<h2 style="font-size: clamp(38px, 5vw, 70px); line-height: 1">Udoyi ISP</h2>
+<p style="font-size: 21px; max-width: 460px">Subscribers, monthly bills, payments and MikroTik routers for internet providers. When a plan ends, the connection stops by itself.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<a data-contact href="https://udoyi.com/en/contact" style="background: #FFFFFF; color: #0E0F13; border-radius: 999px; padding: 14px 28px; font-weight: 700; text-decoration: none">Ask for Udoyi ISP</a>
+<a href="https://udoyi.com/en/work" style="font-weight: 700; padding: 10px 0">See the screens</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="ai" style="background: #FF5C22">
+<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 60px); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px 64px; align-items: flex-end">
+<div style="flex: 1.4 1 440px; display: flex; flex-direction: column; gap: 20px">
+<p style="font-size: 26px; font-weight: 700">3 pm, the same question again</p>
+<h2 style="font-size: clamp(38px, 5vw, 70px); line-height: 1">Let AI answer it. You approve it.</h2>
+</div>
+<p style="flex: 1 1 340px; font-size: 21px; max-width: 460px">We automate the work you repeat every day: common messages, and details copied out of documents. A person still has the last word.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px">
+<div style="background: #FFFFFF; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 16px"><h3 style="font-size: 21px">A customer writes</h3><p lang="bn" style="background: #ECEDF1; border-radius: 18px 18px 18px 4px; padding: 16px 20px; font-size: 20px">ভাই, এই শার্টটা কি L সাইজে আছে?</p></div>
+<div style="background: #FFFFFF; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 16px"><h3 style="font-size: 21px">AI checks stock and drafts</h3><p lang="bn" style="background: #C6B8FF; border-radius: 18px 18px 4px 18px; padding: 16px 20px; font-size: 20px">জি, L সাইজে আছে। দাম ৮৫০ টাকা। অর্ডার করে দেব?</p></div>
+<div style="background: #0E0F13; color: #FFFFFF; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 16px; justify-content: space-between"><h3 style="font-size: 21px">You decide</h3><p id="ai-note" aria-live="polite">Read it, change a word if you like, then send.</p><button type="button" id="ai-send" style="font: inherit; font-weight: 700; min-height: 50px; border: 0; border-radius: 999px; background: #FFC526; color: #0E0F13; cursor: pointer">Send the reply</button></div>
+</div>
+</div>
+</section>
+
+<section id="process" style="background: #ECEDF1">
+<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 60px); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 36px 64px; align-items: center">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="font-size: clamp(34px, 4.4vw, 62px); line-height: 1.04">The person you call is the person who builds it</h2>
+<p style="font-size: 21px; max-width: 520px">Nothing gets lost on the way. We speak Bangla and English, and we work from Badda, Dhaka.</p>
+</div>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<li style="background: #FFFFFF; border-radius: 6px; overflow: hidden"><svg viewBox="0 0 300 120" aria-hidden="true" style="display: block; width: 100%; background: #C6B8FF"><circle cx="150" cy="150" r="56" fill="#2A50F0"></circle></svg><div style="padding: 22px"><h3 style="font-size: 22px">We listen</h3><p style="padding-top: 8px">You show us how the work is done today and where it gets stuck.</p></div></li>
+<li style="background: #FFFFFF; border-radius: 6px; overflow: hidden"><svg viewBox="0 0 300 120" aria-hidden="true" style="display: block; width: 100%; background: #2A50F0"><circle cx="150" cy="122" r="56" fill="#C6B8FF"></circle></svg><div style="padding: 22px"><h3 style="font-size: 22px">We write it down</h3><p style="padding-top: 8px">Before we start, you get in writing what we will build and what it costs.</p></div></li>
+<li style="background: #FFFFFF; border-radius: 6px; overflow: hidden"><svg viewBox="0 0 300 120" aria-hidden="true" style="display: block; width: 100%; background: #FFC526"><circle cx="150" cy="92" r="56" fill="#FF5C22"></circle></svg><div style="padding: 22px"><h3 style="font-size: 22px">You see it early</h3><p style="padding-top: 8px">You try working parts while we build, and tell us what to change.</p></div></li>
+<li style="background: #FFFFFF; border-radius: 6px; overflow: hidden"><svg viewBox="0 0 300 120" aria-hidden="true" style="display: block; width: 100%; background: #FF5C22"><circle cx="150" cy="60" r="48" fill="#FFC526"></circle></svg><div style="padding: 22px"><h3 style="font-size: 22px">We launch it together</h3><p style="padding-top: 8px">We put it into use and show your team how it works.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section id="questions">
+<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 60px); display: flex; flex-wrap: wrap; gap: 32px 64px">
+<h2 style="flex: 1 1 320px; font-size: clamp(34px, 4.4vw, 62px); line-height: 1.04">Questions you may have</h2>
+<div style="flex: 1.6 1 460px; border-top: 2px solid #0E0F13">
+<details open style="border-bottom: 1px solid #B9BBC5; padding: 20px 0"><summary style="font-size: 23px; font-weight: 700; min-height: 44px">How much does it cost?</summary><p style="padding-top: 6px; max-width: 640px">It depends on how much there is to build. Tell us what you need and we give you a price in writing.</p></details>
+<details style="border-bottom: 1px solid #B9BBC5; padding: 20px 0"><summary style="font-size: 23px; font-weight: 700; min-height: 44px">Do you work outside Bangladesh?</summary><p style="padding-top: 6px; max-width: 640px">Yes. We do custom software and AI automation online, in English.</p></details>
+<details style="border-bottom: 1px solid #B9BBC5; padding: 20px 0"><summary style="font-size: 23px; font-weight: 700; min-height: 44px">I do not know exactly what I need. Can we talk?</summary><p style="padding-top: 6px; max-width: 640px">Yes. Tell us which job eats most of your day, and we start there.</p></details>
+</div>
+</div>
+</section>
+
+<section id="contact" style="background: #0E0F13; color: #FFFFFF">
+<div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 7vw, 104px) clamp(20px, 4vw, 60px); display: flex; flex-wrap: wrap; gap: 48px 80px">
+<div style="flex: 1.2 1 440px; display: flex; flex-direction: column; gap: 24px">
+<p style="font-size: 26px; font-weight: 700; color: #FFC526">6 pm, still at the desk?</p>
+<h2 style="font-size: clamp(42px, 6.4vw, 92px); line-height: .98; letter-spacing: -.02em">Tell us what keeps you late</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a data-contact href="https://udoyi.com/en/contact" style="background: #FF5C22; color: #0E0F13; border-radius: 999px; padding: 15px 28px; font-weight: 700; text-decoration: none"><span data-label>Send us a message</span></a>
+
+</div>
+<p style="color: #C9CAD2">Badda, Dhaka, Bangladesh</p>
+</div>
+
+</div>
+<svg viewBox="0 0 1440 150" aria-hidden="true" style="display: block; width: 100%"><circle cx="1130" cy="170" r="120" fill="#FF5C22"></circle><path d="M0 149H1440" stroke="#8A8C98" stroke-width="2"></path></svg>
+<footer style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: 28px clamp(20px, 4vw, 60px) 96px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; color: #C9CAD2">
+<p>Udoy is the Bangla word for sunrise.</p>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 10px 26px"><a href="#dokanbase">Dokanbase</a><a href="#isp">Udoyi ISP</a><a href="#ai">AI automation</a><a href="https://udoyi.com/en/work">Our work</a><a href="https://udoyi.com/en/blog">Blog</a></nav>
+</footer>
+</section>
+
+<div class="phonebar" style="position: sticky; bottom: 0; z-index: 2; background: #0E0F13; color: #FFFFFF; padding: 10px 16px; gap: 10px">
+<a data-contact href="https://udoyi.com/en/contact" style="flex: 2; text-align: center; background: #FF5C22; color: #0E0F13; border-radius: 999px; padding: 12px; font-weight: 700; text-decoration: none"><span data-label>Talk to us</span></a>
+
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
