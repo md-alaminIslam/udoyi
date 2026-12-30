@@ -188,18 +188,6 @@ h1{font-size:clamp(50px,min(10.2vw,20vh),196px);line-height:.9;letter-spacing:-.
 .story-f{width:174px;height:306px}.story-f b{top:20px;width:140px;font-size:25px}.story-f .dot{width:210px;height:210px;right:-18px;bottom:-24px}.story-f .kurta{height:158px;right:26px;bottom:38px}.story-f span{bottom:12px}
 .banner-f{width:min(100%,430px);height:176px}.banner-f b{top:20px;width:52%;font-size:28px}.banner-f .dot{width:230px;height:230px;right:-20px;bottom:-60px}.banner-f .kurta{height:170px;right:34px;bottom:-18px}
 
-.ran{padding:clamp(44px,7vh,76px) 0 22px}
-.work{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
-.wk{aspect-ratio:1;display:grid;align-items:center;background:var(--ink);border-radius:12px;overflow:hidden;margin-bottom:14px}
-.wk img{width:100%;height:auto;transition:transform .6s var(--ease)}
-.work li:hover img{transform:scale(1.04)}
-.work b{font-size:20px;line-height:1.25}
-.work p{font-size:17px;line-height:1.4;color:var(--mute);padding-top:4px}
-@media (max-width:1080px){
-  .work{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);margin:0 calc(-1*var(--pad));padding:0 var(--pad) 18px}
-  .work li{flex:0 0 min(236px,68vw);scroll-snap-align:start}
-}
-
 .custom{background:#fff}
 .custom .two{align-items:start}
 .custom h2{font-size:clamp(40px,5.4vw,88px)}
