@@ -337,6 +337,31 @@ send.addEventListener('click', () => {
 const chatSeen = new IntersectionObserver(es => { if (es[0].isIntersecting) { chatSeen.disconnect(); if (!run) play(0); } }, { threshold: .6 });
 chatSeen.observe(document.querySelector('.chat'));
 
+/* ---------- Marketing: a search brings up the ad, one design fits every format ---------- */
+const running = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('run', e.isIntersecting)), { threshold: .35 });
+all('[data-run], .mk-d').forEach(el => running.observe(el));
+const moving = el => el.classList.contains('run') && !paused && !calm.matches && !document.hidden;
+const findBox = document.querySelector('.mk-g'), findQ = $('find-q'), findR = $('find-r');
+let search = 0;
+findR.classList.add('on');
+(function next() {
+  if (!moving(findBox)) { setTimeout(next, 500); return; }
+  const [q, a] = T.ads[search++ % T.ads.length], parts = graphemes(q); let k = 0;
+  findR.classList.remove('on'); findQ.textContent = '';
+  setTimeout(function type() {
+    findQ.textContent = parts.slice(0, ++k).join('');
+    if (k < parts.length) { setTimeout(type, 75); return; }
+    $('find-ad').textContent = a;
+    setTimeout(() => findR.classList.add('on'), 350);
+    setTimeout(next, 4200);
+  }, 600);
+})();
+const art = $('art'), fmts = all('[data-fmt]');
+let fmt = 0, chosen = false;
+function shape(i) { fmt = i; art.className = 'art ' + fmts[i].dataset.fmt + '-f'; fmts.forEach((b, k) => b.setAttribute('aria-pressed', k === i)); }
+fmts.forEach((b, i) => b.addEventListener('click', () => { chosen = true; shape(i); }));
+setInterval(() => { if (!chosen && moving(document.querySelector('.mk-d'))) shape((fmt + 1) % 3); }, 2800);
+
 /* ---------- Phone menu ---------- */
 const burger = $('burger');
 const menu = open => { burger.setAttribute('aria-expanded', open); bar.classList.toggle('open', open); };
